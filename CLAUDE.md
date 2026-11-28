@@ -18,16 +18,14 @@ is yours.
     reached by a recursive search (`grep -r`; use `rg` or `git grep`, which
     skip gitignored files); a call the guard cannot parse is denied; changing an existing database migration asks
     first;
-  - when you finish a turn whose content (code, config and docs) has not passed before, the
-    affected lane runs (`just check-affected`: formatting of the changed
-    files, the docs check, typecheck, lint and unit tests of the packages
-    the change reaches and their dependents; the whole `just check` when a
-    shared file changed — `tools/dev/check-affected.sh`); it is skipped while
-    background agents of the session are still working, and runs in the turn
-    the last one reports back. `tools/dev/check-cache.sh` remembers what
-    passed. If it fails you get the output and must fix it before stopping.
-    pre-push still runs the whole `just check`. The rows of AGENTS.md →
-    "When to run what" are still yours to run;
+  - when you finish a turn whose content (code, config and docs) has not passed before, the affected lane runs
+    (`just check-affected`: formatting of the changed files, the docs check, typecheck, lint and unit tests of
+    the packages the change reaches and their dependents; the whole `just check` when a shared file changed —
+    `tools/dev/check-affected.sh`); it is skipped while background agents of the session are still working,
+    and runs in the turn the last one reports back. `tools/dev/check-cache.sh` remembers what passed. If it
+    fails — it runs in the background, so the reply is not held — you are woken with the output in a turn of
+    your own to fix it. pre-push still runs the whole `just check`. The rows of AGENTS.md → "When to run what"
+    are still yours to run;
   - `just deploy` and `just eval` ask before running (production, paid).
 - The area agents that write product code (`state-sync`, `renderer`,
   `editor-ui`, `animation`, `media`, `ai-integration`, `infra`, `desktop`,
