@@ -613,10 +613,10 @@ Host pve        # Proxmox host + jump host (Tailscale), root
 Host narrative  # the VM: user petr (sudo + docker), ProxyJump pve
 ```
 
-- Log in as **`petr`**, not root. The Tailscale host `docker`
-  (alias `docker-vm`, VM 105) does not run Narrative; it is the **build
-  host** `just deploy` uses (Quick deploy), and it reaches the VM on the LAN
-  with the deploying machine's forwarded agent — no alias needed anywhere.
+- Log in as **`petr`**, not root. The **build host** `just deploy` uses
+  (Quick deploy) is another VM, `builder` (VM 150); it does not run Narrative,
+  and it reaches the VM on the LAN with the deploying machine's forwarded
+  agent — no alias needed anywhere.
 - Coding agents connect to these hosts only with Petr's explicit consent per
   host.
 
@@ -634,7 +634,7 @@ just deploy v0.10.18
 `just deploy` (`infra/scripts/ship.sh`) does not build on the machine it runs
 on. The **build host** — `NARRATIVE_BUILDER` in the private overlay's
 `private/release.env` (with `NARRATIVE_VM`, the production VM; the public
-`infra/release.env` holds only the domain), the always-on x86_64 homelab VM 105 on the LAN, logged in to GHCR — does the work,
+`infra/release.env` holds only the domain), the always-on x86_64 homelab VM 150 on the LAN, logged in to GHCR — does the work,
 so a slow uplink, an Apple Silicon CPU, a missing Docker or a stale
 `infra/.env.prod` on the deploying machine no longer matter (each of them
 stopped the 0.10.18 deploy from a MacBook on 2026-10-07/09).
