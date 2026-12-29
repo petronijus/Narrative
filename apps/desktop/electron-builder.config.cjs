@@ -27,7 +27,7 @@ module.exports = {
   // (~/.cache/narrative-updater); the workspace name @narrative/desktop
   // would make it ~/.cache/@narrativedesktop-updater.
   extraMetadata: { name: 'narrative' },
-  electronVersion: '44.7.0',
+  electronVersion: '44.9.1',
   directories: { output: 'release', buildResources: 'resources' },
   files: ['dist/**', '!dist/**/*.map', 'package.json'],
   asar: true,

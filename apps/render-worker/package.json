@@ -16,7 +16,7 @@
     "bullmq": "^6.3.14",
     "ioredis": "^6.0.0",
     "playwright-core": "1.64.0",
-    "ws": "^8.22.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@narrative/perf": "workspace:*",
