@@ -196,10 +196,13 @@ export default defineConfig(({ mode }) => ({
               priority: 70,
             },
             // React + router — kept together so React's many internal chunks
-            // don't fragment into N tiny files.
+            // don't fragment into N tiny files. Vite's preload helper (every
+            // dynamic import calls it) is pinned here too: unpinned, a later
+            // group that uses it takes it along, and since Vite 8.3.7 that was
+            // vendor-pixi, which put Pixi (174 kB gz) on the login page.
             {
               name: 'vendor-react',
-              test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+              test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]|vite[\\/]preload-helper/,
               priority: 60,
             },
             // Pixi core + filters — large WebGL renderer
