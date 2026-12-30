@@ -4,6 +4,28 @@ All notable changes to Narrative follow [Keep a Changelog](https://keepachangelo
 
 ---
 
+## 0.16.2 — Dependencies with known holes updated (2026-12-30)
+
+No feature changes. Package versions in the lockfiles with a hole known to the
+OSV database went from 46 to 19.
+
+### Security
+
+- **`probe-image-size` 7.5.0**: a small crafted JPEG could block the event loop
+  while its size was read (high).
+- **`ws` 8.23.4**: a denial of service through a crafted connection (high).
+- **`react-router` 7.18.8, `dompurify` 3.5.2, `fast-xml-parser` 5.12.2,
+  `undici`, `hono`, `body-parser` and `cross-spawn`** at their fixed versions,
+  held there by `overrides` where another package asks for an older one.
+- **Electron 44.9.1** in the desktop app, and the security fixes of the Tauri
+  app's crates.
+
+### Changed
+
+- **Vite 8.3.7.** Its preload helper is pinned to the React chunk; otherwise it
+  would have pulled Pixi (174 kB gzipped) onto the login page.
+- The monorepo is installed and run with Bun instead of pnpm.
+
 ## 0.16.1 — Verified addresses only (2026-11-13)
 
 ### Security
