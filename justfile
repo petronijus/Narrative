@@ -77,6 +77,10 @@ lint-docs:
     tools/dev/docs-check.py
     tools/dev/e2e-affected.py --check
 
+# The docs agent goes through every change since its last review (the pre-push hook asks for it)
+docs-review:
+    tools/dev/docs-review.py run
+
 # Unit tests; `just test server web` (workspace filters) for some packages
 test *filters:
     #!/usr/bin/env bash

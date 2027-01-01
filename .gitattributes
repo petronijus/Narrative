@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# One line per reviewed state: two branches' lines are both true.
+.claude/docs-reviewed merge=union

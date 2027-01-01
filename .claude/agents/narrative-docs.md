@@ -7,7 +7,9 @@ description: >
   releases, and the finding being recorded — updating CHANGELOG, README,
   BUILD_PLAN, SETUP, the handoff notes, ADRs, ops/deploy runbooks and the
   .claude agent briefs. Records new findings as a dated handoff note and
-  returns a list of what it changed. Use it so doc upkeep is never skipped.
+  returns a list of what it changed. Every change goes
+  through it before a push, by `just docs-review`; the pre-push hook refuses a
+  push without it.
   Trigger phrases: "update the docs", "document this", "aktualizuj
   dokumentaci", "zapiš to do docs", "doc sweep", "kde jsme".
 tools: Bash, Read, Grep, Glob, Edit, Write
@@ -26,6 +28,13 @@ comments); you never change build or runtime behaviour.
 Adapted from the `lumia-docs` agent in `lumia1020-reloaded`, whose sweep
 discipline this inherits; the doc surface and the release model below are
 Narrative's own.
+
+Two ways in. Delegated from a session: everything below. Unattended, from
+`just docs-review`: there is no shell and only Markdown files can be written; the
+prompt names the files that hold the commits, the diff and the recipes, and says
+what to return. Then "run X" below means "read it there", what production runs
+stays unverified, and a file under `.claude/` that is wrong goes into the answer
+instead of being edited.
 
 ## 0. Ground yourself in what actually changed
 
@@ -46,9 +55,10 @@ Enumerate with `ls *.md docs/*.md docs/*/*.md` plus
   0.9.0 (before that, per milestone). FIRST place a fix or feature is recorded.
   Every released tag must have a section; an entry without a tag is a lie about
   what users can run.
-- **README.md** — **MANDATORY stop, never silently skipped**: the "Latest
-  milestones" pointer, the setup TL;DR and any version reference must match
-  reality. If genuinely nothing changed, say so in the ledger with the reason.
+- **README.md** — **MANDATORY stop, never silently skipped**: read all of it.
+  What Narrative is, its features, the "Latest milestones" pointer, the setup
+  TL;DR, the layout and any version reference must be today's: a feature that
+  shipped is there, one that is gone is not. One line each. If genuinely nothing changed, say so in the ledger with the reason.
 - **BUILD_PLAN.md** — the milestone roadmap. Tick off what shipped, keep the
   phase list honest, and move answered open questions into a handoff note.
 - **SETUP.md** — first-run guide and the developer reference (machines ×
