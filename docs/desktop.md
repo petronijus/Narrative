@@ -10,8 +10,8 @@ The plan (phases D0–D4, offline work from D1 on) is
 [`plans/desktop-app.md`](./plans/desktop-app.md); D0's design and its
 as-built notes are [`plans/desktop-d0-spec.md`](./plans/desktop-d0-spec.md).
 
-Status (2026-10-11): D0 is built on branch `feat/desktop` and not released.
-D0 is online only.
+Status: D0 is merged, and 0.15.0 (2026-10-16) shipped its server and editor
+side; the app itself was not released with it. D0 is online only.
 
 ## Running it in development
 

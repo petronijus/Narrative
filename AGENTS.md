@@ -71,9 +71,10 @@ ESLint on Ubuntu's Node, the system Chrome for Playwright on Ubuntu 26.04).
 | `just setup`                                     | install dependencies and git hooks, check the toolchain                                                                                                                                   |
 | `just check`                                     | fast lane (~40 s): formatting, types, lint, docs check, every unit test (contract, parity, eval replays), the capability manifest                                                         |
 | `just ci`                                        | full gate: `check` + `integration` + `e2e` + `perf-gate` (the counter budgets; needs `just dev`)                                                                                          |
+| `just docs-review`                               | the docs agent corrects the docs for everything changed since its last review; before a commit that will be pushed (the pre-push hook refuses without it)                                 |
 | `just fmt`                                       | format everything (`tools/dev/format.sh`: ESLint --fix + Prettier)                                                                                                                        |
 | `just test [pkg…]`                               | unit tests, all or some workspace packages (`just test server web`)                                                                                                                       |
-| `just services` / `just dev`                     | docker services / web :5173 + server :3001 (WebSocket :3002) + video worker                                                                                                               |
+| `just services` / `just dev`                     | docker services / web :5173 + server :3001 (WebSocket :3002) + video and render workers                                                                                                   |
 | `just e2e [args]`                                | Playwright against the dev stack (`just e2e -g "folder-tokens"`)                                                                                                                          |
 | `just e2e-affected [--list]`                     | the e2e specs the current change needs (the table below, as `tools/dev/e2e-affected.py`)                                                                                                  |
 | `just e2e-smoke`                                 | five specs (~10 s): the app boots, paints, presents and opens a share link                                                                                                                |
@@ -86,7 +87,7 @@ ESLint on Ubuntu's Node, the system Chrome for Playwright on Ubuntu 26.04).
 
 There is no hosted CI. `just ci` is the CI, run on the Linux desktop, the
 MacBook or the Omarchy desktop; nothing gates a push but the pre-push hook
-(`just check`). A change is done when `just check` is green plus the rows
+(the docs review, then `just check`). A change is done when `just check` is green plus the rows
 below that match it.
 
 ## When to run what
@@ -153,6 +154,7 @@ apps/server         Fastify API, Hocuspocus, MCP server, services, drizzle/ migr
 apps/video-worker   ffmpeg transcoding (BullMQ)
 apps/render-worker  headless Chromium on the render page: slide PNGs (BullMQ, A3)
 apps/desktop        the Electron desktop app: a shell that loads the editor from a server (ADR 0015)
+apps/desktop-tauri  Tauri prototype of the same shell (not released)
 packages/shared     object types and zod schemas
 packages/slide-model  Yjs document model and writers
 packages/commands   command registry, parity guards, playbooks, capability manifest
@@ -162,7 +164,7 @@ perf/budgets/       committed counter budgets of the perf harness (layer C)
 claude-plugin/      the generated `narrative` Claude Code plugin
 tests/              agent eval (agent-eval/), load tests, fixtures
 infra/              docker compose, deploy and build scripts
-tools/dev/          formatter, docs check, git hook scripts, toolchain doctor
+tools/dev/          formatter, docs check, docs review, git hook scripts, toolchain doctor
 ```
 
 ## Conventions

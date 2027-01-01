@@ -126,6 +126,10 @@ Invoke `agent-parity` after any feature work, in the same breath as the
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `narrative-docs` | Comprehensive doc sweep — reconciles the **whole** doc surface with the code after any significant success or notable failure. Writes the dated handoff notes and ADRs. |
 
+`just docs-review` also runs it unattended on everything changed since the
+last review (Markdown edits only, no new documents); the pre-push hook refuses
+a commit no review has covered.
+
 `docs-scribe` (a single ADR / CHANGELOG entry on request) was folded into
 `narrative-docs` on 2026-09-30, ADR and handoff formats included.
 

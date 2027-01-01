@@ -45,8 +45,17 @@ is yours.
 | `code-reviewer`                                                                                   | session / high  | before committing a feature or refactor: the architecture invariants                                                                                           |
 | `agent-parity`                                                                                    | opus            | after any new or changed user capability: did it reach the agent surface                                                                                       |
 | `security-reviewer`                                                                               | session / high  | auth, sharing, new routes, MCP, uploads, deploy config                                                                                                         |
-| `narrative-docs`                                                                                  | sonnet / medium | after a significant success or failure: sweep and reconcile the docs                                                                                           |
+| `narrative-docs`                                                                                  | sonnet / medium | never by hand for a finished change: `just docs-review` runs it and records the review; by hand for a finding or a failure                                     |
 | `state-sync`, `renderer`, `editor-ui`, `animation`, `media`, `ai-integration`, `infra`, `desktop` | opus            | work inside their area (`docs/agents.md` has the ownership map)                                                                                                |
+
+## Docs
+
+When a change is finished and about to be committed for a push, run
+`just docs-review` in the background (minutes; it edits Markdown files only).
+Read what it changed, settle its `TO DO` lines yourself (it cannot write under
+`.claude/`), and commit all of it with `.claude/docs-reviewed`. The pre-push
+hook refuses the push otherwise, from any session or directory; it lets through
+only an autosync and a machine without `claude`.
 
 ## Committing
 

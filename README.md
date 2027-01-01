@@ -53,9 +53,10 @@ editor.
 | 📊 **PowerPoint**         | Import and export through one translation in both directions: editable text, real tables, theme fonts and colours ([ADR 0009](docs/adr/0009-pptx-one-translation-both-directions.md)) |
 | 📤 **Export**             | PPTX, PNG per slide (headless Chromium render worker, [A3](docs/plans/a3-render-worker.md)) and PDF                                                                                   |
 | 📽 **Present**             | Full-screen presenting with presenter view, a pop-out window and share links that present                                                                                             |
-| 🔐 **Sharing**            | Google sign-in, folders with roles, deck shares, invites and revocable links ([ADR 0013](docs/adr/0013-folder-sharing-roles.md), [auth](docs/auth.md))                                |
+| 🔐 **Sharing**            | Google sign-in, folders with roles, deck shares, invites, revocable links, instance admins, emails ([ADR 0013](docs/adr/0013-folder-sharing-roles.md), [auth](docs/auth.md))          |
 | 🤖 **Agents**             | Every capability is an MCP tool; irreversible actions are confirmed by a person, never by the model ([`docs/mcp.md`](docs/mcp.md))                                                    |
-| 🏗 **Deck builder**        | _Built, not released yet_: a whole deck from a brief in the folder's brand, restyling other brands' slides into it (CHANGELOG → [Unreleased](CHANGELOG.md))                           |
+| 🏗 **Deck builder**        | A whole deck from a brief in the folder's brand, and restyling other brands' slides into it ([A5](docs/plans/a5-deck-builder.md))                                                     |
+| 🖥 **Desktop app**         | _Not released yet_: an Electron shell around the editor the server serves ([desktop](docs/desktop.md))                                                                                |
 
 <table>
   <tr>
@@ -156,13 +157,15 @@ by the user — in the client or on Narrative's confirmation page. Reference:
 ## 🧪 Checks
 
 There is no hosted CI — `just ci` is the CI, run locally; the pre-push hook
-runs `just check`.
+asks for a docs review of the pushed commit (`just docs-review`), then runs
+`just check`.
 
 ```bash
 just check            # fast lane: formatting, types, lint, docs check, every unit test, the capability manifest
 just test server web  # unit tests of some packages
 just e2e-affected     # the Playwright specs the current change needs (against `just dev`)
-just ci               # check + integration + the full e2e suite
+just ci               # check + integration + the full e2e suite + perf counter budgets
+just perf             # performance benches against this machine's baseline
 just eval             # agent eval: headless Claude Code scenarios, graded from the document (costs usage)
 ```
 
@@ -176,7 +179,7 @@ One version flows through everything: `package.json` = git tag `vX.Y.Z` =
 GHCR image tag = `/version.json`
 ([ADR 0008](docs/adr/0008-release-and-image-tag-discipline.md)). A release is
 `just bump X.Y.Z`, a CHANGELOG section, commit → tag → push, then
-`just deploy vX.Y.Z`: images are built off the production host, pushed to
+`just gh-release vX.Y.Z` and `just deploy vX.Y.Z`: images are built off the production host, pushed to
 private GHCR packages and pulled by the VM behind a Cloudflare Tunnel.
 
 [`docs/deploy.md`](docs/deploy.md) has the topology, secrets (SOPS in the
@@ -196,6 +199,7 @@ private overlay), rollback and troubleshooting;
 | [docs/auth.md](docs/auth.md)                                  | Google sign-in, who may sign in, tokens, ingress                      |
 | [docs/email.md](docs/email.md)                                | Every email Narrative sends, switching kinds off, adding one          |
 | [docs/storage.md](docs/storage.md)                            | MinIO, imgproxy, the bucket layout, the video pipeline                |
+| [docs/desktop.md](docs/desktop.md)                            | The desktop app: running, packaging, updates                          |
 | [docs/deploy.md](docs/deploy.md) · [docs/ops.md](docs/ops.md) | Releasing, production, operations                                     |
 | [docs/adr/](docs/adr/)                                        | Architecture decisions                                                |
 | [docs/plans/](docs/plans/) · [docs/handoff/](docs/handoff/)   | Multi-phase plans and the per-milestone handoffs                      |
@@ -210,14 +214,18 @@ apps/web            React editor, Pixi renderer (src/renderer), Playwright e2e (
 apps/server         Fastify API, Hocuspocus, MCP server, services, drizzle/ migrations
 apps/video-worker   ffmpeg video processing (BullMQ)
 apps/render-worker  headless Chromium on the render page: slide PNGs (BullMQ)
+apps/desktop        Electron desktop app: a shell that loads the editor from a server
+apps/desktop-tauri  Tauri prototype of the same shell (not released)
 packages/shared     object types and zod schemas
 packages/slide-model  Yjs document model and writers
 packages/commands   command registry, parity guards, playbooks, capability manifest
 packages/animation  animation DSL and GSAP compiler
+packages/perf       performance harness: benches, stats, result store
+perf/budgets/       committed counter budgets of the perf harness
 claude-plugin/      the generated `narrative` Claude Code plugin
 tests/              agent eval (agent-eval/), load tests, fixtures
 infra/              docker compose, deploy and build scripts
-tools/dev/          formatter, docs check, git hook scripts, toolchain doctor
+tools/dev/          formatter, docs check, docs review, git hook scripts, toolchain doctor
 ```
 
 ## 📜 License

@@ -63,3 +63,9 @@ objc2-core-graphics = { version = "0.3", optional = true, default-features = fal
   "CGEventTypes",
   "CGRemoteOperation",
 ] }
+
+# Dependencies keep only line tables: backtraces and profilers still show
+# file:line inside them, and target/ stays small. Full debuginfo for one of them:
+# [profile.dev.package.<crate>] debug = true
+[profile.dev.package."*"]
+debug = "line-tables-only"

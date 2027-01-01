@@ -1,0 +1,4 @@
+# States of the code that the docs agent has reviewed (tools/dev/docs-review.py).
+# Written by `just docs-review`; commit it with the change. Merges as a union.
+fa368182db6b3860deb677c77ce36b74 2027-01-01 b71a3afefbf1 updated
+3f829625c9bb6314a74216ffe9dea67a 2027-01-01 b71a3afefbf1 updated
